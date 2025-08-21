@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 5%; /* Deep space black / charcoal (#0C0C0C) */
+    --foreground: 0 0% 98%; /* Light text */
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 184 100% 50%; /* Electric Blue (#00F0FF) */
+    --primary-foreground: 0 0% 9%;
+    --secondary: 271 75% 53%; /* Cyber Purple (#8A2BE2) */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 215 13% 15%;
+    --muted-foreground: 0 0% 63%;
+    --accent: 135 100% 54%; /* Neon Lime (#39FF14) */
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 13% 19%;
+    --input: 215 13% 19%;
+    --ring: 184 100% 50%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom UpRank Styles */
+@layer components {
+  .glass-card {
+    @apply bg-black/10 backdrop-blur-md border border-electric-blue/20 rounded-xl;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+  }
+  
+  .neon-border {
+    @apply border border-electric-blue/80;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+  }
+  
+  .neon-text {
+    @apply text-electric-blue;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+  }
+  
+  .glow-button {
+    @apply bg-gradient-to-r from-electric-blue to-cyber-purple hover:from-electric-blue hover:to-cyber-purple;
+    @apply text-white font-semibold px-6 py-3 rounded-lg;
+    @apply transition-all duration-300 transform hover:scale-105;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+  }
+  
+  .glow-button:hover {
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
+  }
+  
+  .achievement-badge {
+    @apply bg-gradient-to-r from-cyber-purple to-electric-blue;
+    @apply text-white text-xs font-bold px-3 py-1 rounded-full;
+    @apply animate-glow-pulse;
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+  }
+  
+  .progress-bar {
+    @apply bg-gray-800 rounded-full h-3 overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-neon-lime to-electric-blue rounded-full;
+    @apply transition-all duration-1000 ease-out;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
+  }
+  
+  .cyber-grid {
+    background-image: 
+      linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  
+  .scan-animation {
+    @apply relative overflow-hidden;
+  }
+  
+  .scan-animation::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(45deg, transparent 30%, rgba(0, 240, 255, 0.3) 50%, transparent 70%);
+    background-size: 200% 200%;
+    animation: scan-sweep 2s ease-in-out infinite;
+  }
+  
+  .arcade-btn {
+    @apply relative bg-black px-6 py-3 text-lg font-bold text-white rounded-lg overflow-hidden;
+    border: 2px solid #00F0FF;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  .arcade-btn:hover {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.8), inset 0 0 15px rgba(0, 240, 255, 0.5);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .arcade-btn::before {
+    content: '';
+    @apply absolute inset-0 opacity-0;
+    background: linear-gradient(45deg, transparent, rgba(0, 240, 255, 0.3), transparent);
+    transition: opacity 0.3s ease;
+  }
+
+  .arcade-btn:hover::before {
+    @apply opacity-100;
+  }
+  
+  .arcade-btn-special {
+    @apply relative px-6 py-3 text-lg font-bold rounded-lg overflow-hidden;
+    background: linear-gradient(45deg, #39FF14, #00F0FF, #8A2BE2);
+    background-size: 200% 200%;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    box-shadow: 
+      0 0 20px rgba(57, 255, 20, 0.4), 
+      0 0 30px rgba(0, 240, 255, 0.3),
+      inset 0 0 20px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .arcade-btn-special:hover {
+    box-shadow: 
+      0 0 30px rgba(57, 255, 20, 0.6), 
+      0 0 40px rgba(0, 240, 255, 0.5),
+      inset 0 0 25px rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px) scale(1.05);
+    animation-duration: 1.5s;
+  }
+  
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  /* Additional arcade-style animations */
+  .animate-score-bounce {
+    animation: score-bounce 2s ease-in-out infinite;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite alternate;
+  }
+  
+  .bg-neon-grid {
+    background-image: 
+      linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px);
+  }
+  
+  .bg-space {
+    background: radial-gradient(circle at 25% 25%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.05) 0%, transparent 70%),
+                linear-gradient(135deg, #0C0C0C 0%, #1a1a2e 100%);
+  }
+  
+  @keyframes score-bounce {
+    0%, 100% {
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      transform: scale(1.05) rotate(1deg);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(5deg);
+    }
+  }
+  
+  @keyframes glow-pulse {
+    0% {
+      box-shadow: 0 0 5px rgba(0, 240, 255, 0.4);
+    }
+    100% {
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.8), 0 0 30px rgba(0, 240, 255, 0.4);
+    }
+  }
+  
+  .radar-dial {
+    @apply relative w-64 h-64 rounded-full border-2 border-electric-blue/50 mx-auto;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.2), inset 0 0 30px rgba(0, 240, 255, 0.1);
+  }
+  
+  .radar-dial::before {
+    content: '';
+    @apply absolute top-1/2 left-1/2 w-1/2 h-1 bg-electric-blue origin-left rounded-full;
+    transform: translateY(-50%) rotate(0deg);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+    animation: radar-sweep 3s linear infinite;
+  }
+  
+  .radar-dial::after {
+    content: '';
+    @apply absolute top-1/2 left-1/2 w-1 h-1 -translate-x-1/2 -translate-y-1/2 bg-electric-blue rounded-full;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4);
+  }
+  
+  .fitness-level {
+    @apply flex items-center gap-3 py-2 px-4 rounded-full;
+  }
+  
+  .fitness-level.flabby {
+    @apply bg-red-500/20 text-red-400;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+  }
+  
+  .fitness-level.average {
+    @apply bg-yellow-500/20 text-yellow-400;
+    box-shadow: 0 0 10px rgba(234, 179, 8, 0.3);
+  }
+  
+  .fitness-level.fit {
+    @apply bg-blue-500/20 text-blue-400;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+  }
+  
+  .fitness-level.ripped {
+    @apply bg-neon-lime/20 text-neon-lime;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+  }
+  
+  .hologram-effect {
+    background: linear-gradient(45deg, 
+      rgba(0, 240, 255, 0.1) 0%, 
+      rgba(138, 43, 226, 0.1) 25%, 
+      rgba(57, 255, 20, 0.1) 50%, 
+      rgba(138, 43, 226, 0.1) 75%, 
+      rgba(0, 240, 255, 0.1) 100%);
+    background-size: 400% 400%;
+    animation: hologram-shift 4s ease-in-out infinite;
+  }
+  
+  @keyframes scan-sweep {
+    0% {
+      background-position: -200% -200%;
+    }
+    100% {
+      background-position: 200% 200%;
+    }
+  }
+  
+  @keyframes hologram-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}

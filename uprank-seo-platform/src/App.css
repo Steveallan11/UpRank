@@ -1,0 +1,70 @@
+#root {
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+body {
+  background-color: #0C0C0C;
+  color: white;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Custom scrollbar for the futuristic theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #00F0FF, #8A2BE2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #39FF14, #00F0FF);
+}
+
+/* Text selection color */
+::selection {
+  background: rgba(0, 240, 255, 0.3);
+  color: white;
+}
+
+/* Arcade style focus outline */
+*:focus-visible {
+  outline: 2px solid #00F0FF;
+  outline-offset: 2px;
+}
+
+/* Animation for neon flicker */
+@keyframes neon-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow: 0 0 5px #00F0FF, 0 0 10px #00F0FF, 0 0 20px #00F0FF;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+.neon-flicker {
+  animation: neon-flicker 3s infinite alternate;
+}
+
+/* Background elements */
+.cyber-dots {
+  background-image: radial-gradient(#00F0FF 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.2;
+}
+
+.cyber-lines {
+  background-image: linear-gradient(to right, #00F0FF11 1px, transparent 1px),
+                    linear-gradient(to bottom, #00F0FF11 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+}
